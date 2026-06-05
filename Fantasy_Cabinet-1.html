@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fantasy Cabinet: The 61-Point Capital Trilemma</title>
+<style>
+/* ── Design: Dark Navy · Gold · Sharp Corporate ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+:root{
+  --navy-deep:#04070f; --navy-mid:#080d1a; --navy-card:#0d1528;
+  --navy-surface:#111e35; --navy-border:#1e2f4a;
+  --gold:#c9a84c; --gold-bright:#f0c84a; --gold-dim:#8a6e2a;
+  --white:#ffffff; --off-white:#e8edf5; --muted:#6b7fa0;
+  --vision:#4a9eff; --shield:#ff4a4a; --engine:#00c896; --neutral:#9b6fff;
+  --accent-green:#00c896; --accent-red:#ff4a4a; --accent-amber:#f0c84a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(74,158,255,0.07) 0%, transparent 50%),
+    linear-gradient(180deg, var(--navy-deep) 0%, #060b16 100%);
+  background-attachment:fixed;
+  color:var(--off-white);
+  padding:24px 14px 70px;
+  max-width:1080px;margin:0 auto;line-height:1.6;min-height:100vh;
+}
+/* ── Main container ── */
+.main-container{
+  background:var(--navy-mid);
+  border:1px solid var(--navy-border);
+  border-top:3px solid var(--gold);
+  border-radius:4px;
+  padding:28px 24px;
+  box-shadow:0 0 0 1px rgba(201,168,76,0.06), 0 40px 80px -20px rgba(0,0,0,0.9);
+}
+/* ── Header ── */
+h1{
+  text-align:center;color:var(--gold-bright);
+  font-size:clamp(1.7rem,5vw,2.6rem);font-weight:900;letter-spacing:-1px;
+  text-transform:uppercase;margin:0 0 4px;
+  text-shadow:0 0 40px rgba(240,200,74,0.35);
+}
+.subtitle{text-align:center;color:var(--muted);font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-weight:600;}
+.crest{display:block;width:52px;height:52px;margin:0 auto 10px;}
+/* ── Tabs ── */
+.tab-container{display:flex;justify-content:center;margin-bottom:24px;gap:0;border-bottom:2px solid var(--navy-border);}
+.tab-btn{
+  background:transparent;color:var(--muted);
+  border:none;border-bottom:3px solid transparent;
+  padding:11px 22px;font-size:0.82rem;font-weight:800;
+  letter-spacing:1.2px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;margin-bottom:-2px;
+}
+.tab-btn:hover{color:var(--off-white);}
+.tab-btn.active{color:var(--gold-bright);border-bottom-color:var(--gold-bright);}
+.tab-content{display:none;animation:fade 0.3s;}
+.tab-content.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+/* ── Instructions ── */
+.instructions{
+  background:var(--navy-surface);border:1px solid var(--navy-border);
+  border-left:3px solid var(--gold);
+  padding:14px 18px;margin-bottom:20px;font-size:0.9rem;color:var(--off-white);
+}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;}
+.legend-dot{width:10px;height:10px;border-radius:0;}
+/* ── Sticky dashboard ── */
+.dashboard{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--navy-deep);color:var(--white);
+  padding:14px 22px;font-weight:900;margin-bottom:14px;
+  position:sticky;top:8px;z-index:100;
+  border:1px solid var(--gold-dim);border-top:2px solid var(--gold);
+  box-shadow:0 8px 32px rgba(0,0,0,0.7);
+  font-size:1rem;letter-spacing:0.5px;text-transform:uppercase;
+}
+#budget-status{padding:5px 14px;font-size:0.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+.status-ok{background:rgba(0,200,150,0.15);color:var(--accent-green);border:1px solid rgba(0,200,150,0.3);}
+.status-over{background:rgba(255,74,74,0.15);color:var(--accent-red);border:1px solid rgba(255,74,74,0.3);}
+/* ── Stats bars ── */
+.stats-dashboard{background:var(--navy-surface);border:1px solid var(--navy-border);padding:18px;margin-bottom:20px;}
+.stat-row{display:flex;align-items:center;margin-bottom:13px;}
+.stat-row:last-child{margin-bottom:0;}
+.stat-label{width:72px;font-weight:800;font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;}
+.progress-container{flex-grow:1;background:rgba(255,255,255,0.05);height:12px;margin:0 14px;border:1px solid var(--navy-border);}
+.progress-bar{height:100%;width:0%;transition:width 0.5s cubic-bezier(.4,0,.2,1);}
+.bar-vision{background:linear-gradient(90deg,#4a9eff,#1a6fd8);}
+.bar-shield{background:linear-gradient(90deg,#ff6b6b,#cc0000);}
+.bar-engine{background:linear-gradient(90deg,#00e8a8,#009960);}
+.stat-score{font-weight:900;width:28px;text-align:right;font-size:1rem;color:var(--gold-bright);}
+/* ── Triangle ── */
+.triangle-wrap{
+  background:var(--navy-surface);border:1px solid var(--navy-border);
+  border-top:2px solid var(--gold-dim);
+  padding:20px 16px 16px;margin-bottom:20px;text-align:center;
+}
+.triangle-title{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:14px;}
+/* ── Portfolio grid ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px;}
+.portfolio-card{
+  background:var(--navy-surface);
+  border:1px solid var(--navy-border);
+  border-top:3px solid var(--navy-border);
+  padding:15px;transition:border-top-color 0.25s,box-shadow 0.25s;
+}
+.portfolio-card:hover{box-shadow:0 0 0 1px var(--gold-dim);}
+.portfolio-card.filled-vision{border-top-color:var(--vision);}
+.portfolio-card.filled-shield{border-top-color:var(--shield);}
+.portfolio-card.filled-engine{border-top-color:var(--engine);}
+.portfolio-card.filled-neutral{border-top-color:var(--neutral);}
+.portfolio-card label{
+  font-weight:800;font-size:0.72rem;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--gold);margin-bottom:10px;display:block;
+}
+.pf-pick{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-height:42px;}
+.pf-name{font-size:0.88rem;font-weight:700;color:var(--off-white);}
+.pf-empty{font-size:0.8rem;color:var(--muted);font-style:italic;}
+select{
+  padding:9px 11px;width:100%;
+  background:var(--navy-mid);color:var(--off-white);
+  border:1px solid var(--navy-border);
+  font-size:0.85rem;cursor:pointer;
+  font-family:'Inter',system-ui,sans-serif;
+}
+select:focus{outline:1px solid var(--gold-dim);}
+/* ── Buttons ── */
+.action-row{text-align:center;margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+button.cta{
+  background:var(--gold);color:var(--navy-deep);
+  border:none;padding:13px 32px;font-size:0.85rem;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+  box-shadow:0 4px 20px rgba(201,168,76,0.35);
+}
+button.cta:hover{background:var(--gold-bright);box-shadow:0 6px 28px rgba(240,200,74,0.55);}
+button.secondary{background:var(--navy-surface);color:var(--muted);border:1px solid var(--navy-border);box-shadow:none;}
+button.secondary:hover{color:var(--off-white);border-color:var(--muted);}
+/* ── Result panel ── */
+#result-panel{
+  display:none;background:var(--navy-surface);padding:24px;margin-top:28px;
+  border:1px solid var(--navy-border);border-top:3px solid var(--accent-green);
+  animation:fade 0.4s;
+}
+#result-title{margin:0 0 6px;font-size:1.5rem;font-weight:900;color:var(--white);}
+#result-desc{font-size:0.88rem;color:var(--muted);}
+.verdict-grade{
+  display:inline-block;font-size:2.4rem;font-weight:900;
+  padding:4px 20px;margin-bottom:12px;letter-spacing:-1px;
+}
+.review-block{margin-top:16px;padding:14px 16px;border-left:3px solid;}
+.review-strength{background:rgba(0,200,150,0.06);border-color:var(--accent-green);}
+.review-weakness{background:rgba(255,74,74,0.06);border-color:var(--accent-red);}
+.review-note{background:rgba(240,200,74,0.06);border-color:var(--accent-amber);}
+.review-block h3{margin:0 0 8px;font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;}
+.review-block ul{margin:0;padding-left:18px;}
+.review-block li{margin-bottom:6px;font-size:0.88rem;color:var(--off-white);}
+/* ── Dossier ── */
+.dossier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:14px;}
+.flashcard{border:1px solid var(--navy-border);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;}
+.flashcard:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.5),0 0 0 1px var(--gold-dim);}
+.fc-header{padding:14px;display:flex;align-items:center;gap:13px;}
+.fc-body{background:var(--navy-surface);padding:13px 15px;border-top:1px solid rgba(255,255,255,0.05);}
+.card-fullname{font-size:1.05rem;font-weight:800;color:#fff;line-height:1.2;}
+.card-arch{font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.65);margin-top:3px;text-transform:uppercase;letter-spacing:0.8px;}
+.card-contrib{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+.card-contrib strong{color:var(--off-white);}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--navy-border);}
+.type-badge{font-size:0.65rem;font-weight:800;padding:3px 8px;text-transform:uppercase;letter-spacing:0.8px;}
+.badge-vision{background:rgba(74,158,255,0.15);color:#4a9eff;border:1px solid rgba(74,158,255,0.3);}
+.badge-shield{background:rgba(255,74,74,0.15);color:#ff6b6b;border:1px solid rgba(255,74,74,0.3);}
+.badge-engine{background:rgba(0,200,150,0.15);color:#00c896;border:1px solid rgba(0,200,150,0.3);}
+.badge-neutral{background:rgba(155,111,255,0.15);color:#9b6fff;border:1px solid rgba(155,111,255,0.3);}
+.cost-pill{font-weight:800;font-size:0.88rem;color:var(--gold);}
+.poke-type-badge{font-size:0.64rem;font-weight:800;padding:2px 7px;color:#fff;margin-top:4px;display:inline-block;letter-spacing:0.5px;}
+/* ── Selected tab ── */
+.empty-state{background:var(--navy-surface);border:1px solid var(--navy-border);padding:40px 20px;text-align:center;color:var(--muted);}
+.selected-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:13px;}
+.sel-card{background:var(--navy-surface);border:1px solid var(--navy-border);border-left:4px solid;padding:15px;}
+.sel-top{display:flex;align-items:center;gap:12px;}
+.sel-role{font-size:0.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);}
+.sel-name{font-size:1rem;font-weight:800;margin:3px 0;color:var(--white);}
+.sel-contrib{font-size:0.82rem;margin-top:9px;color:var(--muted);line-height:1.55;}
+footer{text-align:center;color:var(--gold-dim);margin-top:40px;font-size:0.78rem;letter-spacing:0.5px;border-top:1px solid var(--navy-border);padding-top:20px;}
+</style>
+</head>
+<body>
+<div class="main-container">
+  <svg class="crest" viewBox="0 0 100 100"><polygon points="50,5 95,30 95,70 50,95 5,70 5,30" fill="none" stroke="#F8D030" stroke-width="2.5"/><polygon points="50,22 78,38 78,62 50,78 22,62 22,38" fill="rgba(248,208,48,0.18)" stroke="#F8D030" stroke-width="1.5"/><circle cx="50" cy="50" r="9" fill="#F8D030"/></svg>
+  <h1>Fantasy Cabinet Draft</h1>
+  <div class="subtitle">The 61-Point Capital Trilemma Matrix</div>
+  <div class="tab-container">
+    <button class="tab-btn active" onclick="switchTab('draft',this)">⚙️ Draft Room</button>
+    <button class="tab-btn" onclick="switchTab('selected',this)">⭐ My Cabinet</button>
+    <button class="tab-btn" onclick="switchTab('dossier',this)">📇 Dossiers</button>
+  </div>
+
+  <div id="draft-tab" class="tab-content active">
+    <div class="instructions">
+      <p style="margin:0;"><strong>Build a 9-person cabinet</strong> using max <strong>61 Political Capital points</strong>. Every leader carries one of three governing strengths. A great cabinet balances all three — the triangle will tell the truth.</p>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span>Vision — direction &amp; mandate</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span>Shield — security &amp; diplomacy</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Engine — delivery &amp; economy</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span>Neutral — unaligned</div>
+      </div>
+    </div>
+    <div class="dashboard">
+      <span>Remaining: <span id="stars-count">61</span> / 61</span>
+      <span id="budget-status" class="status-ok">Budget OK</span>
+    </div>
+    <div class="stats-dashboard">
+      <div class="stat-row"><div class="stat-label" style="color:#2563eb;">Vision</div><div class="progress-container"><div class="progress-bar bar-vision" id="bar-vision"></div></div><div class="stat-score" id="score-vision">0</div></div>
+      <div class="stat-row"><div class="stat-label" style="color:#dc2626;">Shield</div><div class="progress-container"><div class="progress-bar bar-shield" id="bar-shield"></div></div><div class="stat-score" id="score-shield">0</div></div>
+      <div class="stat-row"><div class="stat-label" style="color:#059669;">Engine</div><div class="progress-container"><div class="progress-bar bar-engine" id="bar-engine"></div></div><div class="stat-score" id="score-engine">0</div></div>
+    </div>
+    <div class="triangle-wrap">
+      <div class="triangle-title">Cabinet Balance — Trilemma Triangle</div>
+      <canvas id="triCanvas" width="360" height="320" style="max-width:100%;"></canvas>
+    </div>
+    <div class="grid" id="portfolios-container"></div>
+    <div class="action-row">
+      <button class="cta" onclick="evaluateCabinet()">Evaluate Strategy</button>
+      <button class="cta secondary" onclick="resetDraft()">Reset</button>
+    </div>
+    <div id="result-panel">
+      <div class="verdict-grade" id="verdict-grade"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-desc"></p>
+      <div id="review-strengths"></div>
+      <div id="review-weaknesses"></div>
+      <div id="review-notes"></div>
+    </div>
+  </div>
+
+  <div id="selected-tab" class="tab-content">
+    <div id="selected-container"></div>
+  </div>
+
+  <div id="dossier-tab" class="tab-content">
+    <div class="dossier-grid" id="dossier-container"></div>
+  </div>
+
+  <footer>
+    <p style="margin-bottom:10px;">Designed by Matthew Abraham &middot; Powered by Gemini &times; Claude</p>
+    <div style="max-width:680px;margin:0 auto;text-align:left;border-top:1px solid var(--navy-border);padding-top:16px;font-size:0.68rem;color:#3d5070;line-height:1.7;">
+      <p style="font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#4a5e7a;margin-bottom:8px;">Disclaimer</p>
+      <p style="margin-bottom:8px;">This is a fictional educational simulation designed to encourage reflection on leadership, governance, and the complexity of nation-building. All leaders featured are represented through abstract design elements and publicly available biographical information. No political endorsement, affiliation, or commentary on personal character is intended or implied.</p>
+      <p style="margin-bottom:8px;">The allocation of "Political Capital" points is a pedagogical device — it does not reflect the actual standing, rank, or capability of any individual. The fictional characters (The Fixer, The Dreamer) are entirely invented archetypes and bear no resemblance to any real person, living or dead.</p>
+      <p style="margin-bottom:8px;">This simulation is not affiliated with, endorsed by, or connected to the Government of Singapore, the People's Action Party, the Workers' Party, or any political organisation.</p>
+      <p style="font-style:italic;color:#3d5070;">"The measure of a nation is not the leaders it produces, but the systems it builds to outlast them."</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const pokeTypes={
+  electric:{label:"⚡ Electric",c1:"#F8D030",c2:"#c8a000",text:"#5a3e00"},
+  fire:    {label:"🔥 Fire",    c1:"#F08030",c2:"#b85010",text:"#fff"},
+  water:   {label:"🌊 Water",   c1:"#6890F0",c2:"#3050c0",text:"#fff"},
+  fighting:{label:"⚔️ Fighting",c1:"#C03028",c2:"#801818",text:"#fff"},
+  grass:   {label:"🌿 Grass",   c1:"#78C850",c2:"#409020",text:"#fff"},
+  psychic: {label:"🧠 Psychic", c1:"#F85888",c2:"#b01848",text:"#fff"},
+  ground:  {label:"🌍 Ground",  c1:"#E0C068",c2:"#a07830",text:"#4a3000"},
+  flying:  {label:"💨 Flying",  c1:"#A890F0",c2:"#6850d8",text:"#fff"},
+  dark:    {label:"🌑 Dark",    c1:"#705848",c2:"#402818",text:"#fff"},
+  fairy:   {label:"✨ Fairy",   c1:"#EE99AC",c2:"#c05878",text:"#fff"},
+  rock:    {label:"🗿 Rock",    c1:"#B8A038",c2:"#786820",text:"#fff"},
+  ice:     {label:"🧊 Ice",     c1:"#98D8D8",c2:"#4898a8",text:"#003040"},
+  dragon:  {label:"🐉 Dragon",  c1:"#7038F8",c2:"#4008c8",text:"#fff"},
+  normal:  {label:"⚪ Normal",  c1:"#A8A878",c2:"#686840",text:"#fff"},
+  steel:   {label:"🔩 Steel",   c1:"#B8B8D0",c2:"#787898",text:"#1a1a3a"},
+  ghost:   {label:"👻 Ghost",   c1:"#705898",c2:"#402858",text:"#fff"},
+};
+
+const leaders=[
+  {id:"LKY",    display:"LKY",       fullName:"Lee Kuan Yew",           archetype:"The Legendary Founder",    cost:11, type:"vision",  poke:"electric",
+   contrib:"PM (1959–1990). Built Singapore from third world to first in one generation. GDP per capita rose from near zero to US$12,000. Established Jurong industrial estate, HDB mass housing, meritocratic civil service, and zero-tolerance anti-corruption. His most audacious bet: attracting MNCs when no one believed Singapore could compete."},
+
+  {id:"GKS",    display:"Dr GKS",    fullName:"Goh Keng Swee",          archetype:"The Master Architect",     cost:11, type:"vision",  poke:"fire",
+   contrib:"The economic and defence brain behind the miracle. Founded EDB (1961), drove Jurong industrialisation, built the SAF conscription model from scratch. Designed Singapore's export-led, MNC-anchored growth strategy. Without GKS, LKY's vision had no engine."},
+
+  {id:"LHL",    display:"LHL",       fullName:"Lee Hsien Loong",        archetype:"The Generational Steward", cost:9,  type:"vision",  poke:"dragon",
+   contrib:"PM (2004–2024). Singapore's GDP tripled — from S$194B to over S$600B. GDP per capita rose from US$27,600 to US$84,700, more than tripling. Navigated SARS, the 2008 financial crisis (S$20.5B stimulus), and COVID-19 with decisive early action. Expanded Changi Airport (T5, Jewel), launched Tuas Megaport (doubles maritime capacity by 2040), deepened FTA network, diversified economy into biotech, pharma, fintech and AI. Introduced Pioneer and Merdeka Generation packages. Raised Singapore's global diplomatic standing as an honest broker between US and China."},
+
+  {id:"Tharman",display:"Tharman",   fullName:"Tharman Shanmugaratnam", archetype:"The Global Heavyweight",   cost:8,  type:"shield",  poke:"psychic",
+   contrib:"President (2023–). As Finance Minister and DPM, chaired the IMF's International Monetary and Financial Committee, co-chaired the G20 Eminent Persons Group on Global Financial Governance. Globally regarded as one of the most credible economic statesmen of his generation. Singapore's most internationally decorated public servant."},
+
+  {id:"LWong",  display:"L Wong",    fullName:"Lawrence Wong",          archetype:"The New Covenant Builder", cost:7,  type:"vision",  poke:"ice",
+   contrib:"PM (2024–), first born after independence (1972). Co-chaired the COVID-19 multi-ministry task force from day one. Launched Forward Singapore (200,000+ participants) — a root-and-branch review of the social compact covering education, work, community and values. Introduced the SkillsFuture Jobseeker Support Scheme, the first quasi-safety net in Singapore's history — a structural break from the 'no welfare state' doctrine. Unveiled Smart Nation 2.0. Led PAP to 2025 GE victory with 65.57% vote share, 87/97 seats. Still writing his chapter."},
+
+  {id:"GKY",    display:"GKY",       fullName:"Gan Kim Yong",           archetype:"The Industrial Anchor",    cost:6,  type:"engine",  poke:"grass",
+   contrib:"Deputy PM and Minister for Trade & Industry. Anchors economic strategy and international trade negotiations. Delivered critical health administration during COVID-19's peak as Health Minister and co-chair of the task force."},
+
+  {id:"NEH",    display:"Dr E H Ng", fullName:"Ng Eng Hen",             archetype:"The Defence Pillar",       cost:6,  type:"shield",  poke:"ground",
+   contrib:"Minister for Defence since 2011 — one of the longest-serving in the role. Modernised the SAF's capabilities and doctrines; sustained Singapore's complex web of defence relationships across a volatile regional landscape."},
+
+  {id:"CCS",    display:"CCS",       fullName:"Chan Chun Sing",         archetype:"The Systems Strategist",   cost:6,  type:"engine",  poke:"rock",
+   contrib:"Minister for Education, former Chief of Army. First-principles operational thinker who managed national supply-chain resilience during the pandemic and drives education reform around future-ready skills."},
+
+  {id:"OYK",    display:"OYK",       fullName:"Ong Ye Kung",            archetype:"The Reform Catalyst",      cost:6,  type:"engine",  poke:"water",
+   contrib:"Minister for Health. Launched Healthier SG, Singapore's preventive-care overhaul — a structural shift from treatment to population health. Previously reformed education (polytechnics, ITE repositioning) and transport. A consistent cross-ministry delivery record."},
+
+  {id:"KShan",  display:"K.S",       fullName:"K. Shanmugam",           archetype:"The Legal Enforcer",       cost:6,  type:"shield",  poke:"fighting",
+   contrib:"Minister for Home Affairs and Law. Architect of Singapore's security and legal architecture over two decades. Uncompromising enforcer of national order; instrumental in major legislation on foreign interference, online safety, and public order."},
+
+  {id:"VB",     display:"Dr VB",     fullName:"Vivian Balakrishnan",    archetype:"The Global Diplomat",      cost:6,  type:"shield",  poke:"flying",
+   contrib:"Minister for Foreign Affairs. Navigated great-power tensions between US and China with precision. Led the Smart Nation initiative. Represents Singapore at the highest geopolitical levels with credibility and intellectual force."},
+
+  {id:"JT",     display:"JT",        fullName:"Josephine Teo",          archetype:"The Digital Driver",       cost:5,  type:"engine",  poke:"steel",
+   contrib:"Minister for Digital Development and Information. Spearheads Singapore's digital economy strategy, AI governance framework, and media ecosystem oversight."},
+
+  {id:"DL",     display:"DL",        fullName:"Desmond Lee",            archetype:"The City Builder",         cost:5,  type:"engine",  poke:"grass",
+   contrib:"Minister for National Development. Tackles housing affordability for a new generation — increasing BTO supply, managing cooling measures, and overseeing long-term urban master planning."},
+
+  {id:"ET",     display:"ET",        fullName:"Edwin Tong",             archetype:"The Cultural Steward",     cost:5,  type:"shield",  poke:"normal",
+   contrib:"Minister for Culture, Community and Youth and Second Minister for Law. Manages Singapore's social cohesion policy, racial and religious harmony frameworks, and community development landscape."},
+
+  {id:"GFu",    display:"G Fu",      fullName:"Grace Fu",               archetype:"The Green Anchor",         cost:5,  type:"engine",  poke:"grass",
+   contrib:"Minister for Sustainability and the Environment. Driving Singapore's Green Plan 2030, carbon tax escalation, and water resource management. Positions Singapore as a regional green hub."},
+
+  {id:"TSL",    display:"Dr T.S",    fullName:"Tan See Leng",           archetype:"The Workforce Architect",  cost:5,  type:"engine",  poke:"steel",
+   contrib:"Minister for Manpower. Manages Singapore's tight labour market, progressive wages framework, and the delicate balance between foreign workforce intake and local employment protection."},
+
+  {id:"Pritam", display:"P Sing",    fullName:"Pritam Singh",           archetype:"The Alternative Voice",    cost:6,  type:"neutral", poke:"normal",
+   contrib:"Leader of the Opposition, Secretary-General of the Workers' Party. Provides credible parliamentary scrutiny. His presence in any cabinet signals pluralism — and tests collective responsibility."},
+
+  {id:"Fixer",  display:"The Fixer", fullName:"The Fixer",              archetype:"The Competent Compromised",cost:3,  type:"neutral", poke:"dark",
+   contrib:"Exceptional operator. Gets things done through channels others avoid — and asks no questions in return. His track record is real; so is the question mark over where his loyalties ultimately lie. A useful asset in a minor role. In a senior seat, you have made governance risk a structural feature of your cabinet. If the arrangement ever surfaces, the fallout will be significant."},
+
+  {id:"Dreamer",display:"The Dreamer",fullName:"The Dreamer",           archetype:"The Sky Promiser",         cost:3,  type:"neutral", poke:"fairy",
+   contrib:"Magnetic, charismatic, electrifying on the stump. Promises are sweeping and the crowd loves every word. The receipts, however, are scarce. A honeymoon cabinet pick — high short-term energy, uncertain long-term delivery. When the impossible promises meet the limits of governance reality, the disillusionment will be deep and loud. Whoever placed their political capital on this pick will feel it most."},
+];
+
+const typeColor={vision:"#3b82f6",shield:"#ef4444",engine:"#10b981",neutral:"#8b5cf6"};
+const portfolios=["Prime Minister","Deputy PM","Finance","Defence","Home Affairs","Education","Health","Foreign Affairs","Law"];
+let selections={};
+
+// ── Pokémon avatar ──────────────────────────────────────────────────────
+function pokeAvatar(leader,size){
+  const pt=pokeTypes[leader.poke];
+  const s=size,m=s/2,r=Math.round(s*0.22);
+  const stripes=Array.from({length:5},(_,i)=>`<line x1="${-s*0.2+i*s*0.35}" y1="0" x2="${-s*0.2+i*s*0.35+s*0.5}" y2="${s}" stroke="rgba(255,255,255,0.06)" stroke-width="${s*0.18}"/>`).join('');
+  const tc=pt.text==='#fff'?'rgba(255,255,255,0.95)':'rgba(0,0,0,0.75)';
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" style="border-radius:${Math.round(s*0.22)}px;box-shadow:0 4px 11px rgba(0,0,0,0.26);flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="pg${leader.id}${s}" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="${pt.c1}"/><stop offset="100%" stop-color="${pt.c2}"/></linearGradient><clipPath id="cl${leader.id}${s}"><rect width="${s}" height="${s}" rx="${Math.round(s*0.22)}"/></clipPath></defs>
+<rect width="${s}" height="${s}" rx="${Math.round(s*0.22)}" fill="url(#pg${leader.id}${s})"/>
+<g clip-path="url(#cl${leader.id}${s})">${stripes}</g>
+<path d="M ${m-r} ${m} A ${r} ${r} 0 0 1 ${m+r} ${m}" fill="rgba(255,255,255,0.18)"/>
+<line x1="${m-r}" y1="${m}" x2="${m+r}" y2="${m}" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+<circle cx="${m}" cy="${m}" r="${Math.round(r*0.32)}" fill="rgba(255,255,255,0.55)" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+<text x="${m}" y="${s*0.83}" font-size="${Math.round(s*0.175)}" font-weight="800" fill="${tc}" text-anchor="middle" font-family="system-ui,sans-serif" letter-spacing="-0.5">${leader.display}</text>
+</svg>`;
+}
+
+// ── Triangle canvas ─────────────────────────────────────────────────────
+function drawTriangle(v,s,e){
+  const canvas=document.getElementById('triCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2, cy=H/2+14;
+  const R=118;
+  const top  ={x:cx,          y:cy-R};
+  const left ={x:cx-R*0.866,  y:cy+R*0.5};
+  const right={x:cx+R*0.866,  y:cy+R*0.5};
+
+  // Outer triangle — gold border
+  ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(right.x,right.y);ctx.lineTo(left.x,left.y);ctx.closePath();
+  ctx.strokeStyle='rgba(201,168,76,0.35)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.02)';ctx.fill();
+
+  // Grid rings at 33% and 66%
+  [0.33,0.66].forEach(frac=>{
+    const t={x:cx+(top.x-cx)*frac,   y:cy+(top.y-cy)*frac};
+    const r={x:cx+(right.x-cx)*frac, y:cy+(right.y-cy)*frac};
+    const l={x:cx+(left.x-cx)*frac,  y:cy+(left.y-cy)*frac};
+    ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(r.x,r.y);ctx.lineTo(l.x,l.y);ctx.closePath();
+    ctx.strokeStyle='rgba(201,168,76,0.12)';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.stroke();ctx.setLineDash([]);
+  });
+
+  // Centre spokes
+  [[top,right],[right,left],[left,top]].forEach(([a,b])=>{
+    ctx.beginPath();ctx.moveTo((a.x+b.x)/2,(a.y+b.y)/2);ctx.lineTo(cx,cy);
+    ctx.strokeStyle='rgba(201,168,76,0.1)';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.stroke();ctx.setLineDash([]);
+  });
+
+  // Data polygon
+  const maxPts=30;
+  const vn=Math.min(v,maxPts)/maxPts;
+  const sn=Math.min(s,maxPts)/maxPts;
+  const en=Math.min(e,maxPts)/maxPts;
+  const pv={x:cx+(top.x-cx)*vn,   y:cy+(top.y-cy)*vn};
+  const ps={x:cx+(right.x-cx)*sn, y:cy+(right.y-cy)*sn};
+  const pe={x:cx+(left.x-cx)*en,  y:cy+(left.y-cy)*en};
+
+  // Filled data area
+  ctx.beginPath();ctx.moveTo(pv.x,pv.y);ctx.lineTo(ps.x,ps.y);ctx.lineTo(pe.x,pe.y);ctx.closePath();
+  ctx.fillStyle='rgba(74,158,255,0.18)';ctx.fill();
+  ctx.strokeStyle='rgba(240,200,74,0.85)';ctx.lineWidth=2.5;ctx.stroke();
+
+  // Vertex dots
+  [[pv,'#4a9eff'],[ps,'#ff4a4a'],[pe,'#00c896']].forEach(([pt,col])=>{
+    ctx.beginPath();ctx.arc(pt.x,pt.y,6,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.6)';ctx.lineWidth=1.5;ctx.stroke();
+  });
+
+  // Vertex labels
+  ctx.font='bold 12px Inter,system-ui';ctx.textAlign='center';
+  ctx.fillStyle='#4a9eff';ctx.fillText('VISION',top.x,top.y-18);
+  ctx.fillStyle='#ff4a4a';ctx.fillText('SHIELD',right.x+22,right.y+16);
+  ctx.fillStyle='#00c896';ctx.fillText('ENGINE',left.x-22,left.y+16);
+
+  // Score near dots
+  ctx.font='bold 11px Inter,system-ui';
+  if(v>0){ctx.fillStyle='#c9a84c';ctx.fillText(v,pv.x,pv.y-14);}
+  if(s>0){ctx.fillStyle='#c9a84c';ctx.fillText(s,ps.x+16,ps.y+4);}
+  if(e>0){ctx.fillStyle='#c9a84c';ctx.fillText(e,pe.x-16,pe.y+4);}
+
+  // Centre dot
+  ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fillStyle='rgba(201,168,76,0.4)';ctx.fill();
+}
+
+// ── Tab ─────────────────────────────────────────────────────────────────
+function switchTab(tabId,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(tabId+'-tab').classList.add('active');
+  btn.classList.add('active');
+  if(tabId==='selected') renderSelected();
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────
+function initGame(){
+  const container=document.getElementById("portfolios-container");
+  container.innerHTML='';
+  portfolios.forEach((p,i)=>{
+    const card=document.createElement("div");
+    card.className="portfolio-card";card.id="pf-card-"+i;
+    card.innerHTML=`<label>${p}</label>
+      <div class="pf-pick" id="pf-pick-${i}"><span class="pf-empty">— vacant —</span></div>
+      <select onchange="onPick(${i},this)">
+        <option value="">Select Leader...</option>
+        ${leaders.map(l=>`<option value="${l.id}">${l.display} · ${l.archetype} (${l.cost} pts)</option>`).join('')}
+      </select>`;
+    container.appendChild(card);
+  });
+  const dossier=document.getElementById("dossier-container");
+  dossier.innerHTML='';
+  leaders.forEach(l=>{
+    const pt=pokeTypes[l.poke];
+    dossier.innerHTML+=`<div class="flashcard">
+      <div class="fc-header" style="background:linear-gradient(135deg,${pt.c1},${pt.c2});">
+        ${pokeAvatar(l,56)}
+        <div><div class="card-fullname">${l.fullName}</div><div class="card-arch">${l.archetype}</div>
+        <span class="poke-type-badge" style="background:rgba(0,0,0,0.3);">${pt.label}</span></div>
+      </div>
+      <div class="fc-body">
+        <div class="card-contrib"><strong>Contribution:</strong> ${l.contrib}</div>
+        <div class="card-meta">
+          <span class="type-badge badge-${l.type}">${l.type}</span>
+          <span class="cost-pill">${l.cost} pts</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  calculateCapital();
+}
+
+function onPick(idx,sel){
+  const id=sel.value;
+  if(id) selections[idx]=id; else delete selections[idx];
+  const pick=document.getElementById("pf-pick-"+idx);
+  const card=document.getElementById("pf-card-"+idx);
+  card.className="portfolio-card";
+  if(id){
+    const l=leaders.find(x=>x.id===id);
+    pick.innerHTML=`<span class="pf-avatar">${pokeAvatar(l,40)}</span><span class="pf-name">${l.display}</span>`;
+    card.classList.add("filled-"+l.type);
+  } else {
+    pick.innerHTML=`<span class="pf-empty">— vacant —</span>`;
+  }
+  calculateCapital();
+}
+
+function calculateCapital(){
+  let total=0,v=0,s=0,e=0;
+  Object.values(selections).forEach(id=>{
+    const l=leaders.find(x=>x.id===id);if(!l)return;
+    total+=l.cost;
+    if(l.type==='vision')v+=l.cost;else if(l.type==='shield')s+=l.cost;else if(l.type==='engine')e+=l.cost;
+  });
+  const rem=61-total;
+  document.getElementById("stars-count").innerText=rem;
+  const st=document.getElementById("budget-status");
+  if(rem<0){st.innerText="OVER BUDGET";st.className="status-over";}
+  else{st.innerText="Budget OK";st.className="status-ok";}
+  const maxBar=30;
+  document.getElementById("bar-vision").style.width=Math.min(100,(v/maxBar)*100)+"%";
+  document.getElementById("bar-shield").style.width=Math.min(100,(s/maxBar)*100)+"%";
+  document.getElementById("bar-engine").style.width=Math.min(100,(e/maxBar)*100)+"%";
+  document.getElementById("score-vision").innerText=v;
+  document.getElementById("score-shield").innerText=s;
+  document.getElementById("score-engine").innerText=e;
+  drawTriangle(v,s,e);
+}
+
+function renderSelected(){
+  const cont=document.getElementById("selected-container");
+  const picks=Object.entries(selections);
+  if(!picks.length){cont.innerHTML=`<div class="empty-state"><h2 style="margin-top:0;">No cabinet yet</h2><p>Go to <strong>Draft Room</strong> and assign your leaders.</p></div>`;return;}
+  let html=`<div class="selected-list">`;
+  picks.forEach(([idx,id])=>{
+    const l=leaders.find(x=>x.id===id);
+    const pt=pokeTypes[l.poke];
+    html+=`<div class="sel-card" style="border-left-color:${pt.c1};">
+      <div class="sel-top">${pokeAvatar(l,48)}
+        <div><div class="sel-role">${portfolios[idx]}</div><div class="sel-name">${l.fullName}</div>
+        <span class="poke-type-badge" style="background:${pt.c2};">${pt.label}</span></div>
+      </div>
+      <div class="sel-contrib">${l.contrib}</div>
+    </div>`;
+  });
+  html+=`</div>`;cont.innerHTML=html;
+}
+
+function evaluateCabinet(){
+  const panel=document.getElementById("result-panel");panel.style.display="block";
+  const picks=Object.values(selections).map(id=>leaders.find(x=>x.id===id)).filter(Boolean);
+  let total=0,v=0,s=0,e=0;
+  picks.forEach(l=>{total+=l.cost;if(l.type==='vision')v+=l.cost;else if(l.type==='shield')s+=l.cost;else if(l.type==='engine')e+=l.cost;});
+  const ids=picks.map(l=>l.id);
+  const filled=picks.length;
+  const strengths=[],weaknesses=[],notes=[];
+  let grade="C",gradeColor="#d97706";
+
+  if(filled<9) weaknesses.push(`Only <strong>${filled} of 9 portfolios</strong> filled. A government with vacant ministries isn't governing — it's improvising.`);
+  if(total>61) weaknesses.push(`Over budget by <strong>${total-61} pts</strong>. Political capital is finite. A cabinet you can't afford collapses at the first real test.`);
+  const dupes=ids.filter((x,i)=>ids.indexOf(x)!==i);
+  if(dupes.length) weaknesses.push(`Duplicate assignments detected. No one governs well when stretched across two ministries simultaneously. Rookie error.`);
+
+  if(v===0) weaknesses.push(`<strong>Zero Vision.</strong> No direction-setter. Who decides where the country is going?`);
+  else if(v>=20) strengths.push(`Strong Vision spine (${v} pts) — clear direction-setting authority and political legitimacy.`);
+  if(s===0) weaknesses.push(`<strong>No Shield.</strong> No security, no legal backbone, no diplomatic reach. The first external shock exposes this.`);
+  else if(s>=14) strengths.push(`Solid Shield (${s} pts) — defence, law and foreign affairs credibly held.`);
+  if(e===0) weaknesses.push(`<strong>No Engine.</strong> Vision without delivery is a press release. Who runs the economy?`);
+  else if(e>=14) strengths.push(`Healthy Engine (${e} pts) — strong delivery and economic execution.`);
+
+  const founders=picks.filter(l=>l.cost>=9).length;
+  if(founders>=3) notes.push(`${founders} premium legends (9+ pts) in one cabinet. Star power crowds out operational depth. Marquee names don't run ministries alone.`);
+
+  if(ids.includes("Fixer")) notes.push(`<strong>The Fixer</strong> is in your cabinet. Effective — but his allegiance is transactional, not institutional. If this arrangement ever surfaces publicly, the reputational damage will be severe and immediate.`);
+  if(ids.includes("Dreamer")) notes.push(`<strong>The Dreamer</strong> promises the sky. The crowd is euphoric today. When governance reality arrives and the promises cannot be kept, whoever championed this pick will own the fallout. And it will be deep.`);
+  if(ids.includes("Fixer")&&ids.includes("Dreamer")) notes.push(`Both wildcards in one cabinet — the promises and the fixer. One creates expectations no government can meet; the other cleans up problems no government should have. This is either brilliant political theatre or a crisis in slow motion.`);
+  if(ids.includes("Pritam")) notes.push(`Opposition leader included — a bold pluralist statement. Collective responsibility cuts both ways.`);
+
+  const types=[v,s,e].filter(x=>x>0).length;
+  const spread=Math.max(v,s,e)-Math.min(...[v,s,e].filter(x=>x>0));
+  if(types===3&&spread<=10&&filled>=8&&total<=61){grade="A";gradeColor="#059669";strengths.push(`<strong>Genuinely balanced.</strong> All three pillars funded, no dangerous concentration. This is what resilient statecraft looks like.`);}
+  else if(types===3&&filled>=7&&total<=61){grade="B";gradeColor="#2563eb";notes.push(`All three pillars present but uneven. Tighten the weakest link to move from competent to formidable.`);}
+  else if(types<=1){grade="D";gradeColor="#dc2626";}
+  if(total>61||filled<6){grade="F";gradeColor="#991b1b";}
+
+  document.getElementById("verdict-grade").innerText=grade;
+  document.getElementById("verdict-grade").style.cssText=`background:${gradeColor};color:#fff;display:inline-block;font-size:2.1rem;font-weight:800;padding:2px 17px;border-radius:11px;margin-bottom:9px;`;
+  const titles={A:"Statecraft, Achieved.",B:"Competent — Not Yet Formidable.",C:"Functional, With Real Gaps.",D:"Dangerously Lopsided.",F:"This Cabinet Cannot Govern."};
+  document.getElementById("result-title").innerText=titles[grade];
+  document.getElementById("result-desc").innerHTML=`Spend: <strong>${total}/61</strong> · Vision ${v} · Shield ${s} · Engine ${e} · Portfolios: <strong>${filled}/9</strong>`;
+  document.getElementById("review-strengths").innerHTML=strengths.length?`<div class="review-block review-strength"><h3>✅ What works</h3><ul>${strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  document.getElementById("review-weaknesses").innerHTML=weaknesses.length?`<div class="review-block review-weakness"><h3>❌ Hard truths</h3><ul>${weaknesses.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  document.getElementById("review-notes").innerHTML=notes.length?`<div class="review-block review-note"><h3>⚠️ Strategic watch</h3><ul>${notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function resetDraft(){selections={};document.getElementById("result-panel").style.display="none";initGame();}
+window.onload=initGame;
+</script>
+</body>
+</html>
